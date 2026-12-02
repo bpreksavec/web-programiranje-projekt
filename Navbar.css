@@ -1,0 +1,158 @@
+:root {
+  --kn-stack:      #173A2E;  /* bottle green, the bar */
+  --kn-stack-deep: #10291F;  /* phone menu panel */
+  --kn-page:       #EEF2EC;  /* paper white, main text on the bar */
+  --kn-page-dim:   #B9C9BF;  /* inactive link text */
+  --kn-ribbon:     #B3263A;  /* bookmark ribbon for the current page */
+  --kn-brass:      #D4A84B;  /* keyboard focus ring */
+  --kn-ink:        #1B2620;  /* dark text on light surfaces */
+  --kn-bar-h:      64px;
+}
+
+.navbar.kn-navbar {
+  --bs-navbar-padding-y: 0;
+  --bs-navbar-color: var(--kn-page-dim);
+  --bs-navbar-hover-color: var(--kn-page);
+  --bs-navbar-active-color: var(--kn-page);
+  --bs-navbar-brand-color: var(--kn-page);
+  --bs-navbar-brand-hover-color: var(--kn-page);
+  --bs-navbar-nav-link-padding-x: 0.875rem;
+  --bs-navbar-toggler-border-color: transparent;
+  background-color: var(--kn-stack);
+}
+
+.kn-navbar > .container-xl { min-height: var(--kn-bar-h); }
+
+.kn-navbar :focus-visible {
+  outline: 2px solid var(--kn-brass);
+  outline-offset: 2px;
+  border-radius: 4px;
+  box-shadow: none;
+}
+.kn-navbar .navbar-toggler:focus { box-shadow: none; }
+
+.kn-navbar .navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-size: 1.375rem;
+  letter-spacing: -0.01em;
+}
+
+.kn-navbar .nav-link {
+  position: relative;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.kn-navbar .nav-link.active { font-weight: 600; }
+
+.kn-search { position: relative; }
+
+.kn-search .form-control {
+  height: 40px;
+  padding: 0 40px 0 38px;
+  border: 1px solid rgba(238, 242, 236, 0.2);
+  border-radius: 8px;
+  background-color: rgba(238, 242, 236, 0.08);
+  color: var(--kn-page);
+  font-size: 0.9375rem;
+}
+.kn-search .form-control::placeholder { color: var(--kn-page-dim); }
+.kn-search .form-control:focus {
+  background-color: var(--kn-page);
+  border-color: var(--kn-page);
+  color: var(--kn-ink);
+  outline: 2px solid var(--kn-brass);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.kn-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--kn-page-dim);
+  pointer-events: none;
+}
+.kn-search:focus-within .kn-search-icon { color: #4B5D53; }
+
+.kn-search-key {
+  display: none;
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  min-width: 22px;
+  padding: 2px 6px;
+  border: 1px solid rgba(238, 242, 236, 0.3);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--kn-page-dim);
+  font-family: inherit;
+  font-size: 0.75rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+@media (max-width: 991.98px) {
+  .kn-navbar .navbar-collapse {
+    margin: 0 calc(var(--bs-gutter-x) * -0.5);
+    padding: 4px 16px 16px;
+    background-color: var(--kn-stack-deep);
+  }
+  .kn-search { margin: 12px 0; }
+
+  .kn-navbar .nav-link {
+    padding: 14px 12px 14px 34px;
+    font-size: 1rem;
+    border-radius: 6px;
+  }
+  .kn-navbar .nav-link:hover { background-color: rgba(238, 242, 236, 0.06); }
+
+  .kn-navbar .nav-link.active::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 22px;
+    height: 14px;
+    transform: translateY(-50%);
+    background: var(--kn-ribbon);
+    clip-path: polygon(0 0, 100% 0, 72% 50%, 100% 100%, 0 100%);
+  }
+}
+
+/* ---------- Desktop (992px and up) ---------- */
+@media (min-width: 992px) {
+  /* Let the links fill the bar's full height so the ribbon hangs from its bottom edge */
+  .kn-navbar .navbar-collapse,
+  .kn-navbar .navbar-nav { align-self: stretch; }
+  .kn-navbar .navbar-collapse { margin-left: 1rem; }
+  .kn-navbar .nav-item { display: flex; }
+  .kn-navbar .nav-link { display: flex; align-items: center; }
+
+  .kn-navbar .nav-link.active::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 14px;
+    height: 20px;
+    transform: translateX(-50%);
+    background: var(--kn-ribbon);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+  }
+
+  .kn-search { flex: 1; max-width: 400px; }
+  .kn-search-key { display: block; }
+  .kn-search .form-control:focus ~ .kn-search-key,
+  .kn-search .form-control:not(:placeholder-shown) ~ .kn-search-key { display: none; }
+}
+
+@media (max-width: 1199.98px) and (min-width: 992px) {
+  .navbar.kn-navbar { --bs-navbar-nav-link-padding-x: 0.625rem; }
+}
