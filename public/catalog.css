@@ -1,0 +1,74 @@
+body { background-color: #F6F8F5; color: var(--kn-ink); }
+
+.kn-page-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.kn-table-wrap,
+.kn-card {
+  border: 1px solid #DCE3DD;
+  border-radius: 10px;
+  background-color: #FFFFFF;
+}
+
+.kn-table { --bs-table-bg: transparent; }
+.kn-table thead th {
+  background-color: #EEF2EC;
+  color: #4B5D53;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.kn-table td { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.kn-table tbody tr:last-child td { border-bottom: 0; }
+.kn-table .kn-book-title { font-weight: 600; }
+.kn-table .kn-isbn { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kn-table .text-end { font-variant-numeric: tabular-nums; }
+.kn-empty-value { color: #8A988F; }
+
+/* A just-added book is highlighted for a moment */
+.kn-table tr.kn-row-new td { animation: kn-row-flash 2.5s ease-out; }
+@keyframes kn-row-flash {
+  from { background-color: #F4E7C5; }
+  to   { background-color: transparent; }
+}
+
+.kn-optional {
+  margin-left: 4px;
+  color: #8A988F;
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.kn-btn {
+  --bs-btn-bg: var(--kn-stack);
+  --bs-btn-border-color: var(--kn-stack);
+  --bs-btn-color: var(--kn-page);
+  --bs-btn-hover-bg: #1F4D3D;
+  --bs-btn-hover-border-color: #1F4D3D;
+  --bs-btn-hover-color: #FFFFFF;
+  --bs-btn-active-bg: var(--kn-stack-deep);
+  --bs-btn-active-border-color: var(--kn-stack-deep);
+  --bs-btn-active-color: #FFFFFF;
+  --bs-btn-disabled-bg: var(--kn-stack);
+  --bs-btn-disabled-border-color: var(--kn-stack);
+  --bs-btn-disabled-color: var(--kn-page);
+  font-weight: 600;
+}
+
+main :focus-visible {
+  outline: 2px solid var(--kn-brass);
+  outline-offset: 2px;
+}
+main .form-control:focus {
+  border-color: var(--kn-stack);
+  box-shadow: 0 0 0 0.2rem rgba(23, 58, 46, 0.15);
+}
+
+@media (min-width: 992px) {
+  .kn-card { position: sticky; top: calc(var(--kn-bar-h) + 1.5rem); }
+}
